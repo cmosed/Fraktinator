@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fraktinator"
+version = "0.2.0"
+description = "Fractal generator: chaos-game IFS attractors and escape-time sets, as a library, a CLI and an animator."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+fraktinator = "fraktinator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fraktinator*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
